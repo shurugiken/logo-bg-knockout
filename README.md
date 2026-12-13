@@ -1,5 +1,7 @@
 # logo-bg-knockout
 
+## What it does
+
 A small Python CLI that removes a solid white or black background from an image and
 writes a transparent PNG. It keeps anti-aliased colored edges intact instead of leaving
 a jagged matte.
@@ -17,8 +19,8 @@ matches it (often with a tolerance). That has two problems:
 
 This tool keys on two signals per pixel instead of one:
 
-- **chroma** = `max(r, g, b) - min(r, g, b)` — how colorful the pixel is.
-- **luminance** = `0.299*r + 0.587*g + 0.114*b` — how bright the pixel is.
+- **chroma** = `max(r, g, b) - min(r, g, b)`: how colorful the pixel is.
+- **luminance** = `0.299*r + 0.587*g + 0.114*b`: how bright the pixel is.
 
 A pixel is treated as background only when it is **both** near-neutral (low chroma) **and**
 at the background extreme (very bright for a light background, very dark for a dark one).
@@ -72,7 +74,7 @@ python knockout.py logo.png out.png \
 | `--chroma-feather` | Max chroma for a pixel to enter the feather band. |
 | `--lum-feather` | Luminance where the feather band starts. |
 
-Raise `--lum-feather` (light) to protect light content; widen the gap between `--lum-feather`
+Raise `--lum-feather` (light) to protect light content in the feather band; widen the gap between `--lum-feather`
 and `--lum-bg` for a softer edge ramp.
 
 ## Use it as a library
@@ -96,6 +98,16 @@ pytest
 The tests synthesize images in memory and assert that background corners become fully
 transparent while the colored subject stays opaque and keeps its color.
 
+## Current limitations
+
+- It replaces the alpha channel, so clear areas in a logo that was already transparent can turn solid.
+- It looks for pixels near gray. A background with a strong tint stays in the picture.
+- Each pixel is judged by its own color and brightness. A near-white detail inside the logo disappears along with a white background.
+
+## What's next
+
+- Keep the original alpha, and add a test with a logo that is already transparent.
+
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
